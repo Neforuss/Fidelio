@@ -23,10 +23,14 @@ Normal screenshots are limited to your screen's resolution. Fidelio redraws the 
 
 ## Install
 
-Fidelio is coming to Firefox Add-ons and the Chrome Web Store. Until then, download a package from [Releases](https://github.com/Neforuss/Fidelio/releases) or [neforus.com/fidelio](https://neforus.com/fidelio/):
+Install Fidelio from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/fidelio-hi-res-screenshots/) or the [Chrome Web Store](https://chromewebstore.google.com/detail/kkjhnhjfofbeiiijlfdlciigelhemipm).
+
+### Local testing
+
+Download a package from [Releases](https://github.com/Neforuss/Fidelio/releases) or [neforus.com/fidelio](https://neforus.com/fidelio/):
 
 - **Chrome / Edge:** unzip, open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, choose the folder.
-- **Firefox:** open `about:debugging` → This Firefox → **Load Temporary Add-on** → choose the `.xpi` (removed on restart until the signed version is out).
+- **Firefox:** open `about:debugging` → This Firefox → **Load Temporary Add-on** → choose the `.xpi` (the temporary add-on is removed when Firefox restarts).
 
 ## How it works
 
