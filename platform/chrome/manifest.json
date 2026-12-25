@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Fidelio – Hi-Res Element Screenshot",
-  "version": "1.2.1",
-  "description": "Screenshot any page element at 3× (or any) resolution, with an adjustable crop.",
+  "version": "2.0.0",
+  "description": "Hi-res element and full-page screenshots, image extraction, design inspector, redaction and hash-sealed legal captures.",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -18,11 +18,15 @@
     "contextMenus",
     "notifications"
   ],
+  "optional_host_permissions": [
+    "https://freetsa.org/*"
+  ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Pick an element to screenshot (high-res)",
+    "default_title": "Fidelio",
+    "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"
@@ -31,7 +35,7 @@
   "commands": {
     "start-picker": {
       "suggested_key": { "default": "Ctrl+Shift+Period", "mac": "Command+Shift+Period" },
-      "description": "Pick an element to screenshot"
+      "description": "Capture an element at high resolution"
     }
   },
   "options_ui": {

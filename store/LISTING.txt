@@ -1,83 +1,100 @@
-FIDELIO: COPY-PASTE TEXT FOR BOTH STORES
+FIDELIO 2.0.0: COPY-PASTE TEXT FOR BOTH STORES
 =============================================================
 
 NAME
 Fidelio – Hi-Res Element Screenshot
 
 SHORT SUMMARY  (Firefox "Summary", Chrome "Summary"; under 132 characters)
-Screenshot any page element at 3× (or any) resolution, with an adjustable crop.
+Hi-res element and full-page screenshots, image extraction, design inspector, redaction and hash-sealed legal captures.
 
 CATEGORY
 Firefox: Photos, Music & Videos
 Chrome:  Tools (or the nearest match the dashboard offers)
 
 FULL DESCRIPTION  (both stores)
-Take crisp, high-resolution screenshots of a single element on any web page.
+Take crisp, high-resolution screenshots of any element, the visible area or a whole page.
 
-Normal screenshots are limited to your screen's resolution. This extension re-renders the element you pick at 3× (adjustable from 1× to 8×), so text, icons and edges stay sharp when you zoom in, print, or use the image in designs and docs.
+Normal screenshots are limited to your screen's resolution. Fidelio re-renders what you capture at 1× to 8× (or a FullHD, 2K or 4K preset), so text, icons and edges stay sharp when you zoom in, print, or use the image in designs and docs.
+
+RIGHT-CLICK MENU "FIDELIO"
+• Capture Element (Hi-Res)
+• Capture Visible Area
+• Capture Full Page
+• Extract Image (Highest-Res PNG): lists every image in an element and saves the largest
+• Inspect Design (Fonts & Colors): fonts, colours and a palette sampled from the pixels, exported as one PNG
+• Blur / Remove Elements: hide sensitive details before you capture
+• Legal Capture (Hash-Sealed ZIP): a screenshot, the page's DOM, metadata and SHA-256 hashes in one archive
 
 HOW IT WORKS
 • Click the toolbar button, press Ctrl+Shift+. (period), or right-click the page
-• Hover to highlight an element and click it. Use ↑ / ↓ to select the parent or go back
-• Adjust the crop: drag the edges or corners, move the box, add padding, or drag out any area
-• Press Enter. The PNG is saved to Downloads/Element Screenshots
+• Hover to highlight an element and click it. Use the mouse wheel or ↑ / ↓ to move up and down the page structure. Or drag to draw any area
+• An optional crop and export editor opens: drag edges, add padding, pick PNG, WebP or JPEG, then copy or download
+• Files are saved to Downloads/Fidelio Screenshots
 
 FEATURES
 • Real high-resolution rendering, not upscaling
 • Captures the whole element, even parts scrolled out of view
-• Adjustable crop with handles, padding, keyboard nudging and Shift to keep proportions
-• Set the multiplier, choose where to save, and optionally copy to the clipboard
-• No accounts, no tracking, no network requests. Everything stays on your computer
+• Full-page capture that stitches the page and keeps fixed headers from repeating
+• FullHD, 2K, 4K and custom output sizes
+• Crop editor with handles, padding, Shift to keep proportions, arrow-key nudging
+• No animations: every control is instant and static
+• Works the same in Firefox and Chrome
 
 PRIVACY POLICY / DATA  (both stores)
-This extension does not collect, store, transmit or sell any user data. Screenshots are saved only to your own computer. Settings are kept in the browser's local extension storage. The extension makes no network requests.
+Fidelio does not collect, store, sell or share personal data, and it has no accounts. Screenshots and extracted images are saved only to your own computer. Settings are kept in the browser's local extension storage.
+
+The only network request is optional. In Legal Capture, with "Request an RFC 3161 timestamp" turned on (the default), Fidelio sends the SHA-256 hash of the archive's manifest, not the screenshot, to the public timestamp server freetsa.org. Turn that option off in Fidelio's settings to make the extension fully offline. Chrome asks for permission to contact freetsa.org only when you turn that option on.
 
 
 CHROME ONLY: "PRIVACY PRACTICES" TAB
 -------------------------------------
 Single purpose description:
-Takes high-resolution screenshots of a single element or selected area of the current web page.
+Takes high-resolution screenshots, page captures, extracted images and design or legal records of the current web page, at the user's request.
 
 Permission justifications:
 
 activeTab
-Lets the extension work only on the tab where the user clicks the toolbar button, uses the keyboard shortcut or chooses the right-click menu item. No other tabs are accessed.
+Lets the extension work only on the tab where the user clicks the toolbar button, uses the keyboard shortcut or chooses a menu item. No other tabs are accessed.
 
 scripting
-Injects the element picker and crop overlay into the current tab after the user starts a capture, so they can choose what to screenshot.
+Injects the element picker, crop editor and inspection panels into the current tab after the user starts an action.
 
 debugger
-Chrome has no other API that renders a page region above screen resolution. When the user confirms a capture, the extension briefly attaches to that tab only, sets a higher device scale factor, calls Page.captureScreenshot for the selected area, then immediately restores the original settings and detaches. It is never used to read, modify or monitor page content, network traffic or other tabs.
+Chrome has no other API that renders a page region above screen resolution. When the user starts a capture, the extension briefly attaches to that tab only, sets a higher device scale factor, calls Page.captureScreenshot for the selected area, then immediately restores the original settings and detaches. It is never used to read, modify or monitor page content, network traffic or other tabs.
 
 storage
-Saves the user's settings (resolution multiplier, crop and save preferences) locally.
+Saves the user's settings (resolution, preset, format, editor and legal options) locally.
 
 downloads
-Saves the finished PNG screenshot to the user's Downloads folder.
+Saves the finished files (screenshots, extracted images, design sheets and legal archives) to the user's Downloads folder.
 
 contextMenus
-Adds a "Screenshot an element in high resolution" item to the right-click menu.
+Adds the "Fidelio" item and its actions to the right-click menu.
 
 notifications
-Shows a short message if a capture can't be done (for example on chrome:// pages) or had to be reduced in size.
+Shows a short message if a capture can't be done (for example on chrome:// pages), was reduced in size, or a legal archive was saved.
+
+Optional host permission: https://freetsa.org/*
+Requested only when the user turns on "Request an RFC 3161 timestamp" in Legal Capture settings. Fidelio then sends the SHA-256 hash of the archive's manifest to freetsa.org so the archive has a trusted time stamp. No screenshot or page content is sent.
 
 Remote code: No, I am not using remote code.
 
 Data usage: check NONE of the data types. Then tick all three certifications
 (not sold to third parties / not used for unrelated purposes / not used for creditworthiness).
+Note for the reviewer: the optional timestamp request sends only a hash. Disclose it in the description (done above).
 
 
 FIREFOX ONLY
 ------------
 "Does this add-on use any of the following?" / source code question: No. The code isn't minified or bundled, so no source upload is needed.
-Data collection: the package already declares "none". If the form asks, answer that it collects no data.
+Data collection: the package declares "none". Re-check this before submitting 2.0.0: the optional timestamp request sends a hash to freetsa.org. If you consider that a transmission, change the declaration in platform/firefox/manifest.json and answer the AMO form to match.
 
 
 IMAGES IN THIS KIT
 ------------------
-screenshot-1-pick.png       1280×800  store screenshot (both stores)
-screenshot-2-adjust.png     1280×800  store screenshot (both stores)
-screenshot-3-result.png     1280×800  store screenshot (both stores)
-promo-tile-440x280.png      Chrome "Small promo tile" (required)
-icon-128.png                Chrome "Store icon" (required, 128×128)
-sample-3x-output.png        an actual 3× capture, for your own reference
+screenshot-1-pick.png       1280×800  store screenshot. STALE: shows the 1.x interface. Retake for 2.0.0
+screenshot-2-adjust.png     1280×800  store screenshot. STALE: shows the 1.x interface. Retake for 2.0.0
+screenshot-3-result.png     1280×800  store screenshot. STALE: shows the 1.x interface. Retake for 2.0.0
+promo-tile-440x280.png      Chrome "Small promo tile" (required). Not regenerated for 2.0.0
+marquee-1400x560.png        Promo marquee. Not regenerated for 2.0.0
+store-icon-128.png          Chrome "Store icon" (required, 128×128). Updated to the new mask icon

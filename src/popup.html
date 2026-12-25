@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fidelio</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>body { width: 300px; }</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" alt="">
+    <div>
+      <h1>Fidelio</h1>
+      <div class="ver" id="ver"></div>
+    </div>
+  </header>
+
+  <h2>Capture</h2>
+  <button class="primary list" data-action="element">Capture Element (Hi-Res) <small>Ctrl+Shift+. · pick an element or draw an area</small></button>
+  <button class="list" data-action="viewport">Capture Visible Area</button>
+  <button class="list" data-action="fullpage">Capture Full Page</button>
+  <button class="list" data-action="extract">Extract Image (Highest-Res PNG)</button>
+  <button class="list" data-action="design">Inspect Design (Fonts &amp; Colors)</button>
+  <button class="list" data-action="blur">Blur / Remove Elements</button>
+  <button class="list" data-action="legal" id="legalBtn">Legal Capture (Hash-Sealed ZIP)</button>
+
+  <h2>Settings</h2>
+  <label>Resolution <span class="row"><select id="scale"></select>×</span></label>
+  <label>Page size
+    <select id="preset">
+      <option value="none">Screen (no preset)</option>
+      <option value="fhd">FullHD 1920×1080</option>
+      <option value="2k">2K 2560×1440</option>
+      <option value="4k">4K 3840×2160</option>
+      <option value="custom">Custom W×H</option>
+    </select>
+  </label>
+  <div class="note" id="presetNote">Presets set the output size for Visible Area and Full Page. The multiplier is ignored.</div>
+  <label id="customRow" class="hidden">Custom size
+    <span class="row"><input type="number" id="customW" min="16" max="16384" step="1">×<input type="number" id="customH" min="16" max="16384" step="1"></span>
+  </label>
+  <label>Format
+    <select id="format">
+      <option value="png">PNG (lossless)</option>
+      <option value="webp">WebP</option>
+      <option value="jpeg">JPEG</option>
+    </select>
+  </label>
+  <label id="qualityRow">Quality <span class="row"><input type="range" id="quality" min="50" max="100" step="1" style="width:110px"><span id="qualityValue"></span></span></label>
+  <label class="check"><input type="checkbox" id="editor"> Open the crop &amp; export editor after capture</label>
+  <label class="check"><input type="checkbox" id="copy"> Also copy to clipboard</label>
+
+  <footer class="row">
+    <a href="#" id="openOptions">All settings</a>
+    <span class="status" id="saved"></span>
+  </footer>
+  <script src="lib/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

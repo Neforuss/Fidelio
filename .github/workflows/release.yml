@@ -25,7 +25,10 @@ jobs:
           if gh release view "v$v" >/dev/null 2>&1; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
       - name: Build Firefox and Chrome packages
         if: steps.ver.outputs.exists == 'false'
-        run: ./build.sh
+        run: node build.mjs
+      - name: Verify the packages
+        if: steps.ver.outputs.exists == 'false'
+        run: node test/verify.mjs
       - name: Checksums
         if: steps.ver.outputs.exists == 'false'
         run: cd dist && sha256sum *.xpi *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt
@@ -36,8 +39,11 @@ jobs:
         run: |
           v="${{ steps.ver.outputs.v }}"
           cat > notes.md <<NOTES
-          - Screenshot any page element at 3× (1×–8×) resolution, re-rendered sharp
-          - Adjustable crop: handles, padding, keyboard nudging, or draw any area
+          - Right-click menu "Fidelio": element, visible area, full page, extract image, inspect design, blur or remove, legal capture
+          - Full-page capture that stitches the page and keeps fixed headers from repeating
+          - Presets: FullHD, 2K, 4K, custom size. Multiplier 1×–8×
+          - Crop and export editor: padding, Shift aspect lock, PNG / WebP / JPEG, copy or download
+          - Legal capture: hash-sealed ZIP with an optional RFC 3161 timestamp
           - Firefox (Manifest V2) and Chrome/Edge (Manifest V3)
           - Shortcut: Ctrl+Shift+. (⌘+Shift+. on Mac)
 
