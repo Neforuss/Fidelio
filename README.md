@@ -4,7 +4,7 @@
 
 Hi-res screenshots of page elements, the visible area and full pages, with an optional crop and export editor. Also extracts the best image in an element, inspects its fonts and colours, blurs or removes parts of a page before capture, and makes hash-sealed legal captures. Free and open source, for **Firefox** and **Chrome**.
 
-**Website:** [neforus.com/fidelio](https://neforus.com/fidelio/) · **Version:** 2.0.0
+**Website:** [neforus.com/fidelio](https://neforus.com/fidelio/) · **Version:** 2.0.2
 
 ![Picking an element](store/screenshot-1-pick.png)
 
@@ -14,7 +14,7 @@ Normal screenshots are limited to your screen's resolution. Fidelio redraws the 
 
 ## What it does
 
-Right-click any page and choose **Fidelio**, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> on Mac), or use the toolbar popup.
+Right-click any page and choose **Fidelio**, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> on Mac), or use the toolbar popup.
 
 | Action | What you get |
 |---|---|
