@@ -24,7 +24,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
 const PLATFORM = join(ROOT, "platform");
 const DIST = join(ROOT, "dist");
-const VERSION = "2.0.0";
+const VERSION = "2.0.2";
 const EXPECTED_NAME_HASHES = new Set([
   "e23c3d7ff76f6e6235ce091f2fcd5fd35748677799d1637acf5ba2bca350e258",
   "5cfe7d9e3a712a24c440b3a75d1cc61b8ec39d08e8f3855f180703af57302399",
@@ -111,12 +111,12 @@ const firefoxManifest = readJson(join(PLATFORM, "firefox", "manifest.json"));
 const chromeFiles = packageFiles("chrome");
 const firefoxFiles = packageFiles("firefox");
 
-check("Chrome manifest parses and is MV3 at version 2.0.0", () => {
+check("Chrome manifest parses and is MV3 at version 2.0.2", () => {
   assertEq(chromeManifest.manifest_version, 3, "manifest_version");
   assertEq(chromeManifest.version, VERSION, "version");
 });
 
-check("Firefox manifest parses and is MV2 at version 2.0.0", () => {
+check("Firefox manifest parses and is MV2 at version 2.0.2", () => {
   assertEq(firefoxManifest.manifest_version, 2, "manifest_version");
   assertEq(firefoxManifest.version, VERSION, "version");
 });
@@ -181,9 +181,11 @@ check("Chrome optional host permission covers the timestamp server only", () => 
   assertEq(JSON.stringify(chromeManifest.optional_host_permissions), JSON.stringify(["https://freetsa.org/*"]), "optional_host_permissions");
 });
 
-check("Chrome commands keep the Ctrl+Shift+. shortcut", () => {
-  assertEq(chromeManifest.commands["start-picker"].suggested_key.default, "Ctrl+Shift+Period", "shortcut");
-  assertEq(firefoxManifest.commands["start-picker"].suggested_key.default, "Ctrl+Shift+Period", "shortcut");
+check("picker shortcut avoids the browser side-panel binding", () => {
+  assertEq(chromeManifest.commands["start-picker"].suggested_key.default, "Ctrl+Shift+Y", "Chrome shortcut");
+  assertEq(chromeManifest.commands["start-picker"].suggested_key.mac, "Command+Shift+Y", "Chrome Mac shortcut");
+  assertEq(firefoxManifest.commands["start-picker"].suggested_key.default, "Ctrl+Shift+Y", "Firefox shortcut");
+  assertEq(firefoxManifest.commands["start-picker"].suggested_key.mac, "Command+Shift+Y", "Firefox Mac shortcut");
 });
 
 /* ---------- 2. Syntax ---------- */

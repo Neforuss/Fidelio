@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Fidelio – Hi-Res Element Screenshot",
-  "version": "2.0.0",
+  "version": "2.0.2",
   "description": "Hi-res element and full-page screenshots, image extraction, design inspector, redaction and hash-sealed legal captures.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -34,7 +34,7 @@
   },
   "commands": {
     "start-picker": {
-      "suggested_key": { "default": "Ctrl+Shift+Period", "mac": "Command+Shift+Period" },
+      "suggested_key": { "default": "Ctrl+Shift+Y", "mac": "Command+Shift+Y" },
       "description": "Capture an element at high resolution"
     }
   },
